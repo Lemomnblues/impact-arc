@@ -1,0 +1,28 @@
+{
+  "duration": 15.4,
+  "chapters": [
+    [0, "疾风连斩"],
+    [2.73, "一线贯穿"],
+    [4.12, "回旋飞刃"],
+    [6.34, "横扫千军"],
+    [7.56, "崩山裂地"],
+    [10.2, "天雷破阵"]
+  ],
+  "hits": [
+    { "time": 0.30, "action": "cut",    "weight": 0.83, "hold": 0.046, "tilt":  0.28, "side": -1 },
+    { "time": 0.70, "action": "cut",    "weight": 0.88, "hold": 0.053, "tilt":  0.43, "side":  1 },
+    { "time": 1.13, "action": "cut",    "weight": 0.92, "hold": 0.055, "tilt": -0.97, "side":  1 },
+    { "time": 1.40, "action": "cut",    "weight": 0.72, "hold": 0.032, "tilt": -0.23, "side": -1 },
+    { "time": 1.76, "action": "cut",    "weight": 1.02, "hold": 0.061, "tilt":  0.29, "side":  1 },
+    { "time": 2.13, "action": "cut",    "weight": 1.19, "hold": 0.073, "tilt": -0.13, "side": -1 },
+    { "time": 3.40, "action": "thrust", "weight": 1.46, "hold": 0.084 },
+    { "time": 4.67, "action": "wheel",  "weight": 0.92, "hold": 0.04 },
+    { "time": 4.98, "action": "wheel",  "weight": 0.78, "hold": 0.027 },
+    { "time": 5.28, "action": "wheel",  "weight": 0.82, "hold": 0.03 },
+    { "time": 5.58, "action": "wheel",  "weight": 1.01, "hold": 0.05 },
+    { "time": 6.90, "action": "sweep",  "weight": 1.55, "hold": 0.096 },
+    { "time": 8.40, "action": "slam",   "weight": 2.05, "hold": 0.105 },
+    { "time": 11.16,"action": "dive",   "weight": 1.78, "hold": 0.088 },
+    { "time": 13.94,"action": "nova",   "weight": 2.23, "hold": 0.117 }
+  ]
+}

@@ -1,0 +1,7 @@
+docs/** linguist-generated=true
+docs/assets/*.js -diff
+art/houdini/*.obj linguist-generated=true -diff
+*.bin binary
+*.glb binary
+*.mp4 binary
+*.mp3 binary

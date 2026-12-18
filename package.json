@@ -1,0 +1,23 @@
+{
+  "name": "impact-arc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "破势 · 15.4 秒实时战斗特效 | Houdini, Sculta and Three.js",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.mjs",
+    "check:browser": "node tests/browser.mjs",
+    "render": "node tools/render.mjs",
+    "offline": "npm run build && node tools/offline.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "vite": "8.4.4"
+  }
+}

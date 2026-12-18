@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0b10">
+  <meta name="description" content="破势 · 剑技演武。六式连击，实时三维渲染。拖动旋转视角，逐帧查看刀光、碎石与雷霆。">
+  <title>破势 · IMPACT</title>
+  <meta property="og:title" content="破势 · IMPACT">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="六式剑技，十五次命中。拖动视角，逐帧查看刀光、碎石与雷霆。">
+  <meta property="og:image" content="https://lemomnblues.github.io/impact-arc/assets/cover.jpg">
+  <meta property="og:image:alt" content="剑客挥出一圈金色刀光，击中重甲守卫。">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/mark.svg" as="image">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.91a1 1 0 0 1 1.51-.86l13.25 8.09a1 1 0 0 1 0 1.72L7.51 20.95A1 1 0 0 1 6 20.1Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.3" height="16" rx=".7" fill="currentColor" stroke="none"/><rect x="14.2" y="4" width="4.3" height="16" rx=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4.6 8.4a8.4 8.4 0 1 1-.72 6.37M4.35 3.6v5.2H9.7"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9v6h4l5.5 4.5v-15L7 9zm14.1.45 5.1 5.1m0-5.1-5.1 5.1"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M2.5 9v6h4l5.5 4.5v-15L6.5 9zm13.8-.52a5.1 5.1 0 0 1 0 7.04m2.8-9.91a9 9 0 0 1 0 12.78"/></symbol>
+    <symbol id="i-hide" viewBox="0 0 24 24"><path d="m3 3 18 18M10.2 5.4c4.6-.7 8.43 1.56 11.91 6.6a22 22 0 0 1-3.36 3.84m-2.98 1.98A9 9 0 0 1 12 18.7C7.64 18.7 4.51 15.87 1.9 12a20 20 0 0 1 4.13-4.5M9.7 9.7a3.27 3.27 0 0 0 4.6 4.6"/></symbol>
+    <symbol id="i-show" viewBox="0 0 24 24"><path d="M1.9 12c3.33-4.67 6.7-6.7 10.1-6.7s6.77 2.03 10.1 6.7c-3.33 4.67-6.7 6.7-10.1 6.7S5.23 16.67 1.9 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M3.5 9V4h5.4m6.2 0h5.4v5m0 6v5h-5.4m-6.2 0H3.5v-5"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M7 6.5 9 4h6l2 2.5h3a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V8A1.5 1.5 0 0 1 4 6.5Z"/><circle cx="12" cy="12.7" r="4"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 16 16"><path d="m4 10 4-4 4 4"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="m15.5 2.5 3.4 3.4-3.4 3.4M19 5.9H7A4 4 0 0 0 3 10v3m5.5 8.5-3.4-3.4 3.4-3.4M5 18.1h12a4 4 0 0 0 4-4.1v-3"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 7h9m4 0h5M3 17h4m4 0h10"/><circle cx="14" cy="7" r="2.3"/><circle cx="9" cy="17" r="2.3"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24"><path d="M8.5 7.35C4.7 8.1 2 9.74 2 12c0 3.1 4.47 5.25 10 5.25S22 15.1 22 12c0-2.25-2.65-3.95-6.35-4.65M5 5.5l3.68 1.81-2.4 3.11"/><circle cx="12" cy="12" r="1.33"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-cut" viewBox="0 0 40 40"><path d="M2 30Q9 14 32 4 13 16 2 30ZM4 36C12 22 23 12 39 7Q24 16 13 29l1-3zm12-1C22 24 30 18 39 15q-10 8-16 16l1-3z"/></symbol>
+    <symbol id="i-thrust" viewBox="0 0 40 40"><path d="m1 33 27-22-5 7L40 7 15 30l2-5zm4-1L0 35l19-6 2-3-8 4zm7-18 2.3-5.7L20 6l-5.7-1.5L13 0l-1.7 5L7 7l4 1z"/></symbol>
+    <symbol id="i-wheel" viewBox="0 0 40 40"><path d="M34 5C12-4 0 20 6 31c0-11 7-19 13-22l-3 4C24 7 29 6 34 5ZM6 35c22 9 34-15 28-26 0 11-7 19-13 22l3-4C16 33 11 34 6 35Z"/><path d="m21 18 12-8-10 12L7 32l10-12-5-2 7-1 3-6z"/></symbol>
+    <symbol id="i-sweep" viewBox="0 0 40 40"><path d="M39 13Q41 27 14 30C2 32-5 25 8 17 2 23 4 29 20 25q12-4 14-10l-3 1zm-6 13C26 35 6 36 4 30c8 3 18 1 29-4ZM8 5l14 10 8-1-5 4 1 5-5-4-6 2 3-4z"/></symbol>
+    <symbol id="i-slam" viewBox="0 0 40 40"><path d="m5 2 12 9-2-4 9 12-1 3 5 5-10-3L5 2zm-3 9 12 13-7-4zm-1 17 14-2 10 3-8 8 2-6zm35-13-4 9 8-2-9 7 7 5-11-4 .5-5zM9 34l7-3-4 5z"/></symbol>
+    <symbol id="i-storm" viewBox="0 0 40 40"><path d="M24 1 5 24l12-3-4 9 6-6-7 15L35 13l-14 4zm-7 17 3-6-8 9zm12-11-2 5 10-9zM2 30l9-5-3 5z"/></symbol>
+  </svg>
+  <main id="stage" aria-label="破势，六式剑技实时演武">
+    <canvas id="view" tabindex="0" aria-label="战斗场景。单击播放或暂停，拖动旋转视角，滚轮缩放。"></canvas>
+    <video id="fallback" hidden muted playsinline preload="none" aria-label="演武视频兼容模式"></video>
+    <div id="shade" aria-hidden="true"></div>
+    <header class="hud" id="top">
+      <h1><img width="105" height="55" alt="破势" src="./assets/mark.svg"><span>IMPACT</span></h1>
+      <div class="actions">
+        <button type="button" id="resetCamera" hidden aria-label="恢复原视角" title="恢复原视角 (R)">
+          <svg><use href="#i-camera"/></svg><span>复位</span>
+        </button>
+        <button type="button" id="sound" aria-pressed="false" title="开启音效 (M)">
+          <svg><use href="#i-muted"/></svg><span>开启音效</span>
+        </button>
+        <button type="button" class="icon" id="hide" aria-label="隐藏界面" title="隐藏界面 (H)"><svg><use href="#i-hide"/></svg></button>
+      </div>
+    </header>
+    <div class="hud" id="bottom">
+      <div class="bar">
+        <div id="marks" aria-hidden="true"></div>
+        <div class="fill" aria-hidden="true"></div>
+        <div class="handle" aria-hidden="true"></div>
+        <input id="seek" type="range" aria-label="播放进度" min="0" max="15.4" value="0" step=".001">
+        <span id="tip" hidden></span>
+      </div>
+      <div class="row">
+        <div class="transport">
+          <button class="icon" type="button" id="play" aria-label="播放" title="播放 (空格)"><svg><use href="#i-play"/></svg></button>
+          <button class="icon" type="button" id="restart" aria-label="从头播放" title="从头播放 (0)"><svg><use href="#i-restart"/></svg></button>
+          <div class="clock"><span id="elapsed">00.0</span><span class="slash">/</span><span>15.4</span><span class="unit">s</span></div>
+        </div>
+        <nav id="skills" aria-label="选择招式"></nav>
+        <div class="options">
+          <button type="button" id="speed" aria-haspopup="true" aria-expanded="false" aria-controls="rates" title="播放速度"><span>1×</span><svg><use href="#i-chev"/></svg></button>
+          <button type="button" class="icon" id="settings" aria-label="播放设置" aria-controls="panel" aria-expanded="false" title="播放设置"><svg><use href="#i-settings"/></svg></button>
+          <button type="button" class="icon" id="full" aria-label="全屏" title="全屏 (F)"><svg><use href="#i-full"/></svg></button>
+        </div>
+      </div>
+      <div id="rates" class="pop" role="group" aria-label="播放速度" hidden></div>
+      <div id="panel" class="pop" role="group" aria-label="播放设置" hidden>
+        <button type="button" id="repeat" aria-pressed="true"><span>循环播放</span><i></i></button>
+        <button type="button" id="calm" aria-pressed="false"><span>减弱震动与闪光</span><i></i></button>
+        <div id="help">
+          <p><span>暂停 / 播放</span><kbd>空格</kbd></p>
+          <p><span>重放招式</span><kbd>1 – 6</kbd></p>
+          <p><span>切换命中点</span><kbd>← →</kbd></p>
+          <p><span>逐帧查看</span><kbd>, .</kbd></p>
+          <p class="orbit"><span>旋转 / 缩放</span><kbd>拖动 / 滚轮</kbd></p>
+          <p class="orbit"><span>视角复位</span><kbd>R</kbd></p>
+          <p><span>纯净模式</span><kbd>H</kbd></p>
+        </div>
+        <p id="touchHelp" class="orbit"><svg><use href="#i-orbit"/></svg>单指旋转 · 双指缩放</p>
+        <p id="compat" hidden>当前使用视频兼容模式</p>
+      </div>
+    </div>
+    <button class="icon" type="button" id="show" aria-label="显示界面" title="显示界面 (H)" hidden><svg><use href="#i-show"/></svg></button>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="boot" role="status"><div class="load-mark"><img width="142" height="74" alt="破势" src="./assets/mark.svg"><b></b><span>正在载入</span></div></div>
+    <noscript>请在浏览器中启用 JavaScript，或<a href="./assets/impact.mp4">直接观看视频</a>。</noscript>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

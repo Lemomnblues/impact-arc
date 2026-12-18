@@ -1,0 +1,233 @@
+{
+  "parent_path": "/obj/IMPACT_GEOMETRY",
+  "layout": false,
+  "nodes": [
+    {
+      "type": "box",
+      "name": "plinth",
+      "parms": {
+        "size": [
+          8.6,
+          0.46,
+          1.54
+        ]
+      },
+      "comment": "The floor plate, viewed along the X axis of attack."
+    },
+    {
+      "type": "box",
+      "name": "cell_envelope",
+      "parms": {
+        "size": [
+          8.48,
+          0.28,
+          1.46
+        ]
+      }
+    },
+    {
+      "type": "scatter",
+      "name": "crack_seeds",
+      "inputs": [
+        "cell_envelope"
+      ],
+      "parms": {
+        "npts": 124,
+        "seed": 48,
+        "relaxiterations": 1
+      }
+    },
+    {
+      "type": "voronoifracture",
+      "name": "split_basalt",
+      "inputs": [
+        "plinth",
+        "crack_seeds"
+      ],
+      "parms": {
+        "outputpieceattrib": true,
+        "nameprefix": "stone"
+      }
+    },
+    {
+      "type": "divide",
+      "name": "OUT_FRACTURE",
+      "inputs": [
+        "split_basalt"
+      ],
+      "parms": {
+        "numsides": 3
+      },
+      "color": [
+        0.79,
+        0.38,
+        0.13
+      ],
+      "comment": "Triangulated rest poses. Retain shared points within each fragment."
+    },
+    {
+      "type": "explodedview::2.0",
+      "name": "inspect_pieces",
+      "inputs": [
+        "OUT_FRACTURE"
+      ],
+      "parms": {
+        "scale": 0.24
+      },
+      "flags": {
+        "display": true,
+        "render": true
+      }
+    },
+    {
+      "type": "circle",
+      "name": "edge",
+      "parms": {
+        "type": "poly",
+        "divs": 145,
+        "arc": "openarc",
+        "rad": [
+          1,
+          1
+        ],
+        "angle": [
+          -168,
+          168
+        ],
+        "t": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "type": "circle",
+      "name": "filament",
+      "parms": {
+        "type": "poly",
+        "divs": 145,
+        "arc": "openarc",
+        "rad": [
+          0.96,
+          0.96
+        ],
+        "angle": [
+          -168,
+          168
+        ],
+        "t": [
+          0,
+          0,
+          0.007
+        ]
+      }
+    },
+    {
+      "type": "circle",
+      "name": "wake",
+      "parms": {
+        "type": "poly",
+        "divs": 145,
+        "arc": "openarc",
+        "rad": [
+          0.87,
+          0.87
+        ],
+        "angle": [
+          -168,
+          168
+        ],
+        "t": [
+          0,
+          0,
+          0.025
+        ]
+      }
+    },
+    {
+      "type": "circle",
+      "name": "falloff",
+      "parms": {
+        "type": "poly",
+        "divs": 145,
+        "arc": "openarc",
+        "rad": [
+          0.62,
+          0.62
+        ],
+        "angle": [
+          -168,
+          168
+        ],
+        "t": [
+          0,
+          0,
+          0.095
+        ]
+      }
+    },
+    {
+      "type": "merge",
+      "name": "sections",
+      "inputs": [
+        "edge",
+        "filament",
+        "wake",
+        "falloff"
+      ]
+    },
+    {
+      "type": "skin",
+      "name": "OUT_ARC",
+      "inputs": [
+        "sections"
+      ],
+      "parms": {
+        "surftype": "triangles"
+      },
+      "color": [
+        0.79,
+        0.38,
+        0.13
+      ],
+      "comment": "Four rails for a cupped blade trail. Phase and tilt are animated in the shader."
+    },
+    {
+      "type": "line",
+      "name": "conductor",
+      "parms": {
+        "points": 2049,
+        "dir": [
+          1,
+          0,
+          0
+        ],
+        "dist": 32
+      }
+    },
+    {
+      "type": "attribnoise::2.0",
+      "name": "OUT_DISCHARGE",
+      "inputs": [
+        "conductor"
+      ],
+      "parms": {
+        "attribs": "P",
+        "operation": "add",
+        "noiserange": "zcentered",
+        "amplitudev": 0.22,
+        "elementsize": 0.55,
+        "oct": 5,
+        "rough": 0.76,
+        "offset": 5.65
+      },
+      "color": [
+        0.56,
+        0.47,
+        0.9
+      ],
+      "comment": "Sample the deformed conductor along its length to form the lightning forks."
+    }
+  ]
+}
