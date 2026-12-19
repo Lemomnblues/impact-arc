@@ -6,6 +6,12 @@
 
 [![重甲守卫被金色剑弧击中的实时渲染画面](public/assets/cover.jpg)](https://lemomnblues.github.io/impact-arc/)
 
+## Houdini 离线成片
+
+[播放 1080p MP4](https://lemomnblues.github.io/impact-arc/film/impact-houdini.mp4) · [下载原文件](https://github.com/Lemomnblues/impact-arc/raw/refs/heads/main/docs/film/impact-houdini.mp4?download=1)
+
+15.4 秒，30 帧/秒，58.3 MB，含立体声音效。使用 Houdini 默认人物 Electra 和 Mantra 渲染，保留 Apprentice 水印，仅供非商业学习与交流。片中有快速闪光。
+
 ## 操作
 
 | 操作 | 鼠标、触控或键盘 |
